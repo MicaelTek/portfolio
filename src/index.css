@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode Variables */
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --accent: #000000;
+  --border: #e5e7eb;
+  --card-bg: #ffffff;
+  --circuit-opacity: 0.05;
+}
+
+.dark {
+  /* Dark Mode Variables */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #121212;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --accent: #ffffff;
+  --border: #27272a;
+  --card-bg: #18181b;
+  --circuit-opacity: 0.1;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Circuit Board Pattern */
+.circuit-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 L20 10 L20 20 L30 20 M50 50 L60 50 L60 40 L70 40' stroke='currentColor' stroke-width='1' fill='none' opacity='0.5'/%3E%3Ccircle cx='10' cy='10' r='2' fill='currentColor'/%3E%3Ccircle cx='30' cy='20' r='2' fill='currentColor'/%3E%3C/svg%3E");
+  /* Note: This is a simplified placeholder. For the full complex design, we might need a larger SVG or image. 
+     I will use a more subtle grid/dot pattern for now or try to replicate the circuit lines with CSS/SVG in the Hero component. */
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-primary);
+}
+
+/* Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+}
+
+.dark .glass-panel {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+}
