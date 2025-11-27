@@ -324,19 +324,19 @@ const Experience = () => {
         <MobileNetworkCables />
 
         {/* Mobile Slider Container */}
-        <div className="flex md:flex-col overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-6 md:gap-32 px-6 md:px-0 pb-8 md:pb-0 scrollbar-hide">
+        <div className="flex md:flex-col overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-6 md:gap-32 px-6 md:px-0 pb-8 md:pb-0 scrollbar-hide touch-pan-y">
           {experiences.map((exp, index) => (
             <div
               key={index}
               className={`flex-shrink-0 w-[85vw] md:w-full snap-center flex flex-col md:flex-row md:items-center ${
                 exp.side === "left" ? "md:justify-start" : "md:justify-end"
-              } relative`}
+              } relative touch-pan-y`}
             >
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className={`w-full h-full md:h-auto md:w-[40%] z-10 ${
+                className={`w-full min-h-[600px] md:min-h-0 md:h-auto md:w-[40%] z-10 ${
                   exp.side === "left" ? "md:mr-auto" : "md:ml-auto"
                 }`}
               >

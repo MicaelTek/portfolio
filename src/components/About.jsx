@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaReact, FaPython, FaJs } from "react-icons/fa";
-import profileImg from "../assets/profile.jpg";
+import profileImg from "../assets/profile.webp";
 
 const N8nIcon = (props) => (
   <svg
@@ -24,8 +24,8 @@ const About = () => {
     <section className="py-12 md:py-20 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center min-h-screen">
       {/* Profile Image Column */}
       <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         className="relative w-full max-w-md"
       >
