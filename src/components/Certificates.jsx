@@ -1,61 +1,131 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaUniversity, FaAws, FaCertificate } from 'react-icons/fa';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  FaUniversity,
+  FaAws,
+  FaCertificate,
+  FaGraduationCap,
+  FaRocket,
+} from "react-icons/fa";
 
-const certificates = [
-  { title: "Ciênc. Comp.", issuer: "Universita University of University", icon: FaUniversity },
-  { title: "AWS Solution Arc.", issuer: "AWS Certificad Request Program", icon: FaAws },
-  { title: "Fullstack Dev", issuer: "Coursera", icon: FaCertificate },
-  { title: "Ciênc. Comp.", issuer: "Universita University of University", icon: FaUniversity },
-  { title: "AWS Solution Arc.", issuer: "AWS Certificad Request Program", icon: FaAws },
-  { title: "Fullstack Dev", issuer: "Coursera", icon: FaCertificate },
-  { title: "Ciênc. Comp.", issuer: "Universita University of University", icon: FaUniversity },
-  { title: "AWS Solution Arc.", issuer: "AWS Certificad Request Program", icon: FaAws },
-  { title: "Fullstack Dev", issuer: "Coursera", icon: FaCertificate },
+const education = [
+  {
+    title: "Análise e Desenv. de Sistemas",
+    issuer: "UNIASSELVI",
+    period: "Ago 2022 - Ago 2025",
+    icon: FaGraduationCap,
+    type: "CST",
+  },
 ];
 
-const ChipCard = ({ title, issuer, Icon }) => (
-  <div className="relative p-2">
+const certificates = [
+  {
+    title: "Fundamentos de Lógica",
+    issuer: "Fundação Bradesco",
+    date: "Nov 2023",
+    cred: "5B0181AB-21C2-4DA9-8344-C9F3FBD7569D",
+    icon: FaUniversity,
+  },
+  {
+    title: "NLW IA",
+    issuer: "Rocketseat",
+    date: "Set 2023",
+    cred: "1f1e4cf8-8602-4f3c-94fb-5a06ebd5eebc",
+    icon: FaRocket,
+  },
+  {
+    title: "Discover",
+    issuer: "Rocketseat",
+    date: "Ago 2023",
+    cred: "bb789a32-1b7c-4261-a5a1-1df9723613e0",
+    icon: FaRocket,
+  },
+];
+
+const ChipCard = ({ title, issuer, icon: Icon, date, period, cred, type }) => (
+  <div className="relative p-2 h-full">
     {/* Pins - Top/Bottom */}
     <div className="absolute top-0 left-4 right-4 h-1 flex justify-between">
-      {[...Array(10)].map((_, i) => <div key={i} className="w-1 h-2 -mt-2 bg-current opacity-50"></div>)}
+      {[...Array(10)].map((_, i) => (
+        <div key={i} className="w-1 h-2 -mt-2 bg-current opacity-50"></div>
+      ))}
     </div>
     <div className="absolute bottom-0 left-4 right-4 h-1 flex justify-between">
-      {[...Array(10)].map((_, i) => <div key={i} className="w-1 h-2 -mb-2 bg-current opacity-50"></div>)}
-    </div>
-    
-    {/* Pins - Left/Right */}
-    <div className="absolute left-0 top-4 bottom-4 w-1 flex flex-col justify-between">
-      {[...Array(6)].map((_, i) => <div key={i} className="w-2 h-1 -ml-2 bg-current opacity-50"></div>)}
-    </div>
-    <div className="absolute right-0 top-4 bottom-4 w-1 flex flex-col justify-between">
-      {[...Array(6)].map((_, i) => <div key={i} className="w-2 h-1 -mr-2 bg-current opacity-50"></div>)}
+      {[...Array(10)].map((_, i) => (
+        <div key={i} className="w-1 h-2 -mb-2 bg-current opacity-50"></div>
+      ))}
     </div>
 
-    <div className="border-2 border-current rounded-lg p-6 flex flex-col items-center text-center bg-white dark:bg-black relative z-10 h-full justify-center hover:scale-105 transition-transform duration-300">
+    {/* Pins - Left/Right */}
+    <div className="absolute left-0 top-4 bottom-4 w-1 flex flex-col justify-between">
+      {[...Array(6)].map((_, i) => (
+        <div key={i} className="w-2 h-1 -ml-2 bg-current opacity-50"></div>
+      ))}
+    </div>
+    <div className="absolute right-0 top-4 bottom-4 w-1 flex flex-col justify-between">
+      {[...Array(6)].map((_, i) => (
+        <div key={i} className="w-2 h-1 -mr-2 bg-current opacity-50"></div>
+      ))}
+    </div>
+
+    <div className="border-2 border-current rounded-lg p-6 flex flex-col items-center text-center bg-white dark:bg-black relative z-10 h-full hover:scale-105 transition-transform duration-300">
       <div className="absolute top-2 left-2 w-2 h-2 border border-current rounded-full"></div>
       <div className="absolute top-2 right-2 w-2 h-2 border border-current rounded-full"></div>
       <div className="absolute bottom-2 left-2 w-2 h-2 border border-current rounded-full"></div>
       <div className="absolute bottom-2 right-2 w-2 h-2 border border-current rounded-full"></div>
-      
-      <Icon className="text-4xl mb-4" />
-      <h3 className="text-xl font-bold mb-2">{title}</h3>
-      <p className="text-xs font-mono opacity-70">{issuer}</p>
+
+      <div className="mb-4 relative">
+        <Icon className="text-4xl text-blue-500" />
+        {type && (
+          <span className="absolute -top-2 -right-8 text-[9px] font-bold bg-current text-white dark:text-black px-1.5 py-0.5 rounded-full opacity-80">
+            {type}
+          </span>
+        )}
+      </div>
+
+      <h3 className="text-lg font-bold mb-2 leading-tight">{title}</h3>
+      <p className="text-sm font-bold opacity-80 mb-3">{issuer}</p>
+
+      {(date || period) && (
+        <div className="text-xs font-mono opacity-60 mb-3 border-b border-dashed border-current/30 pb-1">
+          {date || period}
+        </div>
+      )}
+
+      {cred && (
+        <div className="mt-auto pt-2 w-full">
+          <p className="text-[9px] font-mono opacity-50 break-all border-t border-dashed border-current/20 pt-1">
+            ID: {cred.substring(0, 8)}...
+          </p>
+        </div>
+      )}
     </div>
   </div>
 );
 
 const Certificates = () => {
+  // Combine all items for a unified grid
+  const allItems = [
+    ...education.map((item) => ({ ...item, category: "Formação" })),
+    ...certificates.map((item) => ({ ...item, category: "Certificado" })),
+  ];
+
   return (
     <section className="py-20 min-h-screen">
       <div className="text-center mb-16">
-        <h2 className="text-4xl md:text-6xl font-bold flex items-center justify-center gap-4">
-          CERTIFICADOS <span className="text-gray-400 font-mono text-3xl">&lt;/&gt;</span>
+        <h2 className="text-4xl md:text-6xl font-bold flex items-center justify-center gap-4 mb-4">
+          QUALIFICAÇÕES{" "}
+          <span className="font-mono text-3xl bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-500">
+            &lt;/&gt;
+          </span>
         </h2>
+        <p className="text-sm md:text-base opacity-60 max-w-2xl mx-auto font-mono">
+          Formação acadêmica e certificações técnicas
+        </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
-        {certificates.map((cert, index) => (
+        {allItems.map((item, index) => (
           <motion.div
             key={index}
             initial={{ opacity: 0, scale: 0.8 }}
@@ -63,7 +133,7 @@ const Certificates = () => {
             transition={{ delay: index * 0.1 }}
             viewport={{ once: true }}
           >
-            <ChipCard {...cert} />
+            <ChipCard {...item} type={item.type || item.category} />
           </motion.div>
         ))}
       </div>
