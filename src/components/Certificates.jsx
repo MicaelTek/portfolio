@@ -1,12 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
-  FaUniversity,
-  FaAws,
-  FaCertificate,
   FaGraduationCap,
-  FaRocket,
 } from "react-icons/fa";
+import { MdOutlineAccountBalance } from "react-icons/md";
+import { IoRocketOutline } from "react-icons/io5";
 
 const education = [
   {
@@ -24,21 +22,21 @@ const certificates = [
     issuer: "Fundação Bradesco",
     date: "Nov 2023",
     cred: "5B0181AB-21C2-4DA9-8344-C9F3FBD7569D",
-    icon: FaUniversity,
+    icon: MdOutlineAccountBalance,
   },
   {
     title: "NLW IA",
     issuer: "Rocketseat",
     date: "Set 2023",
     cred: "1f1e4cf8-8602-4f3c-94fb-5a06ebd5eebc",
-    icon: FaRocket,
+    icon: IoRocketOutline,
   },
   {
     title: "Discover",
     issuer: "Rocketseat",
     date: "Ago 2023",
     cred: "bb789a32-1b7c-4261-a5a1-1df9723613e0",
-    icon: FaRocket,
+    icon: IoRocketOutline,
   },
 ];
 
@@ -75,7 +73,7 @@ const ChipCard = ({ title, issuer, icon: Icon, date, period, cred, type }) => (
       <div className="absolute bottom-2 right-2 w-2 h-2 border border-current rounded-full"></div>
 
       <div className="mb-4 relative">
-        <Icon className="text-4xl text-blue-500" />
+        <Icon className="text-4xl text-cyan-500 dark:text-cyan-300 opacity-100 drop-shadow-[0_0_2px_rgba(34,211,238,0.8)]" />
         {type && (
           <span className="absolute -top-2 -right-8 text-[9px] font-bold bg-current text-white dark:text-black px-1.5 py-0.5 rounded-full opacity-80">
             {type}
@@ -111,11 +109,11 @@ const Certificates = () => {
   ];
 
   return (
-    <section className="py-20 min-h-screen">
+    <section className="py-12 md:py-20 min-h-screen">
       <div className="text-center mb-16">
-        <h2 className="text-4xl md:text-6xl font-bold flex items-center justify-center gap-4 mb-4">
+        <h2 className="text-3xl md:text-6xl font-bold flex items-center justify-center gap-4 mb-4">
           QUALIFICAÇÕES{" "}
-          <span className="font-mono text-3xl bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-500">
+          <span className="font-mono text-2xl md:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">
             &lt;/&gt;
           </span>
         </h2>

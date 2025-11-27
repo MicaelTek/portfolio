@@ -4,12 +4,12 @@
 
 :root {
   /* Light Mode Variables */
-  --bg-primary: #f8f9fa;
+  --bg-primary: #f0f9ff; /* Light Cyan tint */
   --bg-secondary: #ffffff;
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --accent: #000000;
-  --border: #e5e7eb;
+  --text-primary: #0f172a; /* Slate 900 */
+  --text-secondary: #334155; /* Slate 700 */
+  --accent: #06b6d4; /* Cyan 500 */
+  --border: #cbd5e1; /* Slate 300 */
   --card-bg: #ffffff;
   --circuit-opacity: 0.05;
 }
@@ -20,7 +20,7 @@
   --bg-secondary: #121212;
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
-  --accent: #ffffff;
+  --accent: #06b6d4;
   --border: #27272a;
   --card-bg: #18181b;
   --circuit-opacity: 0.1;
@@ -70,4 +70,48 @@ body {
 .dark .glass-panel {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--border);
+}
+
+/* Blinking Cursor */
+.animate-blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Shining Gradient Cycle */
+.text-gradient-cycle {
+  background-image: linear-gradient(
+    to right,
+    #06b6d4, /* Cyan-500 */
+    #3b82f6, /* Blue-500 */
+    #22c55e, /* Green-500 */
+    #06b6d4  /* Cyan-500 (Loop) */
+  );
+  background-size: 300% auto;
+  animation: gradientCycle 4s linear infinite;
+}
+
+@keyframes gradientCycle {
+  0% {
+    background-position: 300% center;
+  }
+  100% {
+    background-position: 0% center;
+  }
+}
+
+/* Network Animations */
+@keyframes blink-sequence {
+  0%, 100% { background-color: transparent; box-shadow: none; }
+  50% { background-color: #22c55e; box-shadow: 0 0 8px #22c55e; }
+}
+
+@keyframes cable-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
 }

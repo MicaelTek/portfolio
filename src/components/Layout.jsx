@@ -83,7 +83,7 @@ const Layout = ({ children }) => {
                     href="https://github.com/MicaelTek"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-3 py-2 hover:bg-current hover:text-white dark:hover:text-black rounded transition-colors text-sm font-mono group"
+                    className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono group"
                   >
                     <Github size={16} />
                     <span>GitHub</span>
@@ -92,7 +92,7 @@ const Layout = ({ children }) => {
                     href="https://www.linkedin.com/in/micael-santos-7660821bb/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-3 py-2 hover:bg-current hover:text-white dark:hover:text-black rounded transition-colors text-sm font-mono group"
+                    className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono group"
                   >
                     <Linkedin size={16} />
                     <span>LinkedIn</span>
@@ -101,7 +101,7 @@ const Layout = ({ children }) => {
                     href="https://www.instagram.com/_micaeltek/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-3 py-2 hover:bg-current hover:text-white dark:hover:text-black rounded transition-colors text-sm font-mono group"
+                    className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono group"
                   >
                     <Instagram size={16} />
                     <span>Instagram</span>
@@ -114,11 +114,22 @@ const Layout = ({ children }) => {
                   <a
                     href="/src/assets/cv.pdf"
                     download="Micael_Santos_CV.pdf"
-                    className="flex items-center gap-3 px-3 py-2 hover:bg-current hover:text-white dark:hover:text-black rounded transition-colors text-sm font-mono w-full text-left"
+                    className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono w-full text-left"
                   >
                     <Download size={16} />
                     <span>Download CV</span>
                   </a>
+                  <div className="px-2 py-1 text-[10px] font-mono opacity-50 border-b border-current/20 my-1 md:hidden">
+                    SETTINGS
+                  </div>
+
+                  <button
+                    onClick={toggleTheme}
+                    className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono w-full text-left md:hidden"
+                  >
+                    {isDark ? <Sun size={16} /> : <Moon size={16} />}
+                    <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
+                  </button>
                 </div>
               </motion.div>
             )}
@@ -129,7 +140,7 @@ const Layout = ({ children }) => {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           onClick={toggleTheme}
-          className={`pointer-events-auto w-16 h-8 rounded-full p-1 flex items-center transition-colors duration-300 ${
+          className={`pointer-events-auto w-16 h-8 rounded-full p-1 hidden md:flex items-center transition-colors duration-300 ${
             isDark ? "bg-white" : "bg-black"
           }`}
         >
@@ -147,20 +158,11 @@ const Layout = ({ children }) => {
       </header>
 
       {/* Main Content */}
-      <main className="pt-24 px-6 md:px-12 max-w-7xl mx-auto relative z-10">
+      <main className="pt-20 md:pt-24 px-4 md:px-12 max-w-7xl mx-auto relative z-10">
         {children}
       </main>
 
-      {/* Footer / Navigation Arrows */}
-      <footer className="fixed bottom-8 left-0 right-0 flex justify-center pointer-events-none">
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="text-2xl opacity-50 pointer-events-auto cursor-pointer"
-        >
-          &lt; &darr; &gt;
-        </motion.div>
-      </footer>
+
     </div>
   );
 };

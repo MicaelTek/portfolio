@@ -21,7 +21,7 @@ const N8nIcon = (props) => (
 
 const About = () => {
   return (
-    <section className="py-20 flex flex-col md:flex-row gap-12 items-center justify-center min-h-screen">
+    <section className="py-12 md:py-20 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center min-h-screen">
       {/* Profile Image Column */}
       <motion.div
         initial={{ opacity: 0, x: -50 }}
@@ -61,7 +61,7 @@ const About = () => {
           <div className="mt-2 pt-2 border-t border-dashed border-current/30 text-[10px] flex justify-between opacity-60 font-mono">
             <span>IMG_SIZE: 4MB</span>
             <span>
-              STATUS: <span className="text-green-500">LOADED</span>
+              STATUS: <span className="text-green-500 dark:text-green-400">LOADED</span>
             </span>
           </div>
         </div>
@@ -72,11 +72,11 @@ const About = () => {
         initial={{ opacity: 0, x: 50 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
-        className="max-w-xl"
+        className="max-w-xl text-center md:text-left"
       >
-        <h2 className="text-4xl md:text-6xl font-bold mb-8 flex items-center gap-4">
+        <h2 className="text-3xl md:text-6xl font-bold mb-8 flex items-center justify-center md:justify-start gap-4">
           SOBRE MIM{" "}
-          <span className="font-mono text-3xl bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-500">
+          <span className="font-mono text-2xl md:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">
             &lt;/&gt;
           </span>
         </h2>
@@ -84,7 +84,7 @@ const About = () => {
         <div className="space-y-6 text-lg md:text-xl leading-relaxed opacity-90 font-mono">
           <p>
             Sou Analista de Sistemas e Especialista em TI, formado em Análise e
-            Desenvolvimento de Sistemas, com experiência em infraestrutura e
+            Desenvolvimento de Sistemas, com experiência em infraestrutura, implatação de sistemas e
             desenvolvimento web.
           </p>
           <p>
@@ -103,7 +103,7 @@ const About = () => {
 
         <div className="mt-12">
           <h3 className="text-2xl font-bold mb-6 font-mono">Core Skills</h3>
-          <div className="flex gap-4">
+          <div className="flex gap-4 justify-center md:justify-start">
             {[
               {
                 Icon: FaJs,
