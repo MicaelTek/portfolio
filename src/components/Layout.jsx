@@ -158,7 +158,7 @@ const Layout = ({ children }) => {
       </header>
 
       {/* Main Content */}
-      <main className="pt-20 md:pt-24 px-4 md:px-12 max-w-7xl mx-auto relative z-10">
+      <main className="pt-20 md:pt-24 px-4 md:px-12 max-w-7xl mx-auto relative z-10 pb-20">
         {children}
       </main>
 

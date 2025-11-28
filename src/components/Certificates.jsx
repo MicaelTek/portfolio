@@ -101,7 +101,10 @@ const ChipCard = ({ title, issuer, icon: Icon, date, period, cred, type }) => (
   </div>
 );
 
+import useIsMobile from "../hooks/useIsMobile";
+
 const Certificates = () => {
+  const isMobile = useIsMobile();
   // Combine all items for a unified grid
   const allItems = [
     ...education.map((item) => ({ ...item, category: "Formação" })),
@@ -126,8 +129,8 @@ const Certificates = () => {
         {allItems.map((item, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 0.8, y: isMobile ? -50 : 0 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
             viewport={{ once: true }}
           >

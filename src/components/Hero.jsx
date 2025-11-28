@@ -1,8 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaRegHandPointer } from "react-icons/fa6";
+import useIsMobile from "../hooks/useIsMobile";
 
 const Hero = () => {
+  const isMobile = useIsMobile();
   const [text, setText] = React.useState("");
   const fullText = "MICAEL SANTOS";
 
@@ -38,13 +40,13 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="text-4xl sm:text-6xl md:text-9xl font-black tracking-tighter mb-4 font-sans bg-clip-text text-transparent text-gradient-cycle h-[2.5em] md:h-[1.2em] whitespace-pre-line md:whitespace-normal"
+          className="text-3xl sm:text-6xl md:text-9xl font-black tracking-tighter mb-4 font-sans bg-clip-text text-transparent text-gradient-cycle h-[1.2em] whitespace-nowrap md:whitespace-normal"
         >
-          {text.replace(" ", "\n")}<span className="text-cyan-500 animate-blink inline-block">_</span>
+          {text}<span className="text-cyan-500 animate-blink inline-block">_</span>
         </motion.h1>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: isMobile ? -20 : 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.8 }}
           className="text-lg md:text-3xl font-mono text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-tight mb-12"

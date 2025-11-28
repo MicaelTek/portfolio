@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { FaReact, FaPython, FaJs } from "react-icons/fa";
 import profileImg from "../assets/profile.webp";
+import useIsMobile from "../hooks/useIsMobile";
 
 const N8nIcon = (props) => (
   <svg
@@ -20,14 +21,16 @@ const N8nIcon = (props) => (
 );
 
 const About = () => {
+  const isMobile = useIsMobile();
+
   return (
-    <section className="py-12 md:py-20 flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center min-h-screen">
+    <section className="py-8 md:py-20 flex flex-col md:flex-row gap-6 md:gap-12 items-center justify-center min-h-screen">
       {/* Profile Image Column */}
       <motion.div
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: isMobile ? -50 : 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="relative w-full max-w-md"
+        className="relative w-full max-w-[280px] md:max-w-md"
       >
         <div className="border-2 border-current rounded-lg p-1 bg-white dark:bg-black w-full shadow-2xl relative group">
           {/* Window Header */}
@@ -69,19 +72,19 @@ const About = () => {
 
       {/* Content Column */}
       <motion.div
-        initial={{ opacity: 0, x: 50 }}
-        whileInView={{ opacity: 1, x: 0 }}
+        initial={{ opacity: 0, x: isMobile ? 0 : 50, y: isMobile ? -50 : 0 }}
+        whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true }}
-        className="max-w-xl text-center md:text-left"
+        className="max-w-xl text-center md:text-left px-4"
       >
-        <h2 className="text-3xl md:text-6xl font-bold mb-8 flex items-center justify-center md:justify-start gap-4">
+        <h2 className="text-2xl md:text-6xl font-bold mb-6 flex items-center justify-center md:justify-start gap-3 md:gap-4">
           SOBRE MIM{" "}
-          <span className="font-mono text-2xl md:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">
+          <span className="font-mono text-xl md:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">
             &lt;/&gt;
           </span>
         </h2>
 
-        <div className="space-y-6 text-lg md:text-xl leading-relaxed opacity-90 font-mono">
+        <div className="space-y-4 md:space-y-6 text-base md:text-xl leading-relaxed opacity-90 font-mono">
           <p>
             Sou Analista de Sistemas e Especialista em TI, formado em Análise e
             Desenvolvimento de Sistemas, com experiência em infraestrutura, implatação de sistemas e
@@ -101,9 +104,9 @@ const About = () => {
           </p>
         </div>
 
-        <div className="mt-12">
-          <h3 className="text-2xl font-bold mb-6 font-mono">Core Skills</h3>
-          <div className="flex gap-4 justify-center md:justify-start">
+        <div className="mt-8 md:mt-12">
+          <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 font-mono">Core Skills</h3>
+          <div className="flex gap-3 md:gap-4 justify-center md:justify-start">
             {[
               {
                 Icon: FaJs,
@@ -125,7 +128,7 @@ const About = () => {
               <motion.div
                 key={index}
                 whileHover={{ y: -5 }}
-                className={`w-16 h-16 border-2 border-current rounded-xl flex items-center justify-center text-3xl transition-colors duration-300 ${color}`}
+                className={`w-12 h-12 md:w-16 md:h-16 border-2 border-current rounded-xl flex items-center justify-center text-2xl md:text-3xl transition-colors duration-300 ${color}`}
               >
                 <Icon />
               </motion.div>

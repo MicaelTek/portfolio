@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import useIsMobile from "../hooks/useIsMobile";
 
 const experiences = [
   {
@@ -231,66 +232,86 @@ const NetworkCableTree = () => {
   );
 };
 
-const MobileNetworkCables = () => {
-  // Vertical cables dropping from the title box to the card area
-  // Fanning out to cover more space
-  
-  const path1 = "M 50,0 L 50,10 C 50,40 10,50 10,80"; // Far Left
-  const path2 = "M 50,0 L 50,20 C 50,50 30,60 30,80"; // Mid Left
-  const path3 = "M 50,0 L 50,80"; // Center
-  const path4 = "M 50,0 L 50,20 C 50,50 70,60 70,80"; // Mid Right
-  const path5 = "M 50,0 L 50,10 C 50,40 90,50 90,80"; // Far Right
-
+const MobileTripodCables = () => {
   return (
-    <div className="absolute top-[75px] left-0 w-full h-[80px] pointer-events-none md:hidden z-0 opacity-90">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.8 }}
+      className="absolute inset-0 pointer-events-none md:hidden z-0"
+    >
       <svg
         className="w-full h-full"
-        viewBox="0 0 100 80"
         preserveAspectRatio="none"
+        viewBox="0 0 100 1000"
       >
-        {/* Wireframe effect for mobile cables */}
-        {/* Outer White (Thick) */}
-        <path d={path1} stroke="white" strokeWidth="3" fill="none" />
-        <path d={path2} stroke="white" strokeWidth="3" fill="none" />
-        <path d={path3} stroke="white" strokeWidth="3" fill="none" />
-        <path d={path4} stroke="white" strokeWidth="3" fill="none" />
-        <path d={path5} stroke="white" strokeWidth="3" fill="none" />
-        
-        {/* Inner Black (Hollow) */}
-        <path d={path1} stroke="black" strokeWidth="1.5" fill="none" />
-        <path d={path2} stroke="black" strokeWidth="1.5" fill="none" />
-        <path d={path3} stroke="black" strokeWidth="1.5" fill="none" />
-        <path d={path4} stroke="black" strokeWidth="1.5" fill="none" />
-        <path d={path5} stroke="black" strokeWidth="1.5" fill="none" />
-        
-        {/* Colored Static Lines (No Animation) */}
-        <path d={path1} stroke="#22c55e" strokeWidth="3" fill="none" className="opacity-80" />
-        <path d={path2} stroke="#06b6d4" strokeWidth="3" fill="none" className="opacity-80" />
-        <path d={path3} stroke="#3b82f6" strokeWidth="3" fill="none" className="opacity-80" />
-        <path d={path4} stroke="#06b6d4" strokeWidth="3" fill="none" className="opacity-80" />
-        <path d={path5} stroke="#22c55e" strokeWidth="3" fill="none" className="opacity-80" />
+        <defs>
+          <linearGradient id="cableGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.6" />
+            <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#22c55e" stopOpacity="0.6" />
+          </linearGradient>
+        </defs>
 
-        {/* Connectors at the bottom */}
-        <circle cx="10" cy="80" r="2.5" fill="#22c55e" stroke="white" strokeWidth="0.5" />
-        <circle cx="30" cy="80" r="2.5" fill="#06b6d4" stroke="white" strokeWidth="0.5" />
-        <circle cx="50" cy="80" r="2.5" fill="#3b82f6" stroke="white" strokeWidth="0.5" />
-        <circle cx="70" cy="80" r="2.5" fill="#06b6d4" stroke="white" strokeWidth="0.5" />
-        <circle cx="90" cy="80" r="2.5" fill="#22c55e" stroke="white" strokeWidth="0.5" />
+        {/* Cable 1 (Far Left) */}
+        <path
+          d="M 50,0 C 50,50 20,50 20,100 L 20,1000"
+          stroke="url(#cableGradient)"
+          strokeWidth="2"
+          fill="none"
+          strokeDasharray="4 4"
+        />
+
+        {/* Cable 2 (Mid Left) */}
+        <path
+          d="M 50,0 C 50,50 35,50 35,100 L 35,1000"
+          stroke="url(#cableGradient)"
+          strokeWidth="2"
+          fill="none"
+          strokeDasharray="4 4"
+        />
+        
+        {/* Cable 3 (Center) */}
+        <path
+          d="M 50,0 L 50,1000"
+          stroke="url(#cableGradient)"
+          strokeWidth="2"
+          fill="none"
+          strokeDasharray="4 4"
+        />
+
+        {/* Cable 4 (Mid Right) */}
+        <path
+          d="M 50,0 C 50,50 65,50 65,100 L 65,1000"
+          stroke="url(#cableGradient)"
+          strokeWidth="2"
+          fill="none"
+          strokeDasharray="4 4"
+        />
+
+        {/* Cable 5 (Far Right) */}
+        <path
+          d="M 50,0 C 50,50 80,50 80,100 L 80,1000"
+          stroke="url(#cableGradient)"
+          strokeWidth="2"
+          fill="none"
+          strokeDasharray="4 4"
+        />
       </svg>
-    </div>
+    </motion.div>
   );
 };
 
 const Experience = () => {
+  const isMobile = useIsMobile();
   return (
     <section className="py-12 md:py-20 min-h-screen relative">
       
-      <div className="relative max-w-6xl mx-auto">
+      <div className="relative max-w-6xl mx-auto px-4 md:px-0">
         {/* Network Brain Title (Moved inside relative container) */}
-        <div className="flex justify-center mb-16 md:mb-24 relative z-20">
-          <div className="inline-flex flex-col items-center bg-white dark:bg-gray-900 border-2 border-current rounded-lg p-4 shadow-lg relative">
-
-            
+        <div className="flex flex-col items-center mb-12 md:mb-24 relative z-20">
+          <div className="inline-flex flex-col items-center bg-white dark:bg-gray-900 border-2 border-current rounded-lg p-4 shadow-lg relative z-20">
             <h2 className="text-2xl md:text-4xl font-bold flex items-center gap-3 px-4">
               EXPERIÊNCIAS
               <span className="font-mono text-xl md:text-2xl text-cyan-500">
@@ -320,23 +341,26 @@ const Experience = () => {
         {/* Tech Tree Background Lines - Desktop Only */}
         <NetworkCableTree />
         
-        {/* Mobile Network Cables */}
-        <MobileNetworkCables />
+        {/* Mobile Tripod Cables - Background Layer */}
+        <div className="absolute top-[100px] left-0 w-full bottom-0 z-0">
+           <MobileTripodCables />
+        </div>
 
-        {/* Mobile Slider Container */}
-        <div className="flex md:flex-col overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-6 md:gap-32 px-6 md:px-0 pb-8 md:pb-0 scrollbar-hide touch-pan-y">
+        {/* Cards Container */}
+        <div className="flex flex-col gap-12 md:gap-32 pb-8 md:pb-0 relative z-10">
           {experiences.map((exp, index) => (
             <div
               key={index}
-              className={`flex-shrink-0 w-[85vw] md:w-full snap-center flex flex-col md:flex-row md:items-center ${
+              className={`flex flex-col md:flex-row md:items-center ${
                 exp.side === "left" ? "md:justify-start" : "md:justify-end"
-              } relative touch-pan-y`}
+              } relative`}
             >
               <motion.div
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: isMobile ? 50 : 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className={`w-full min-h-[600px] md:min-h-0 md:h-auto md:w-[40%] z-10 ${
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className={`w-full md:w-[40%] z-10 ${
                   exp.side === "left" ? "md:mr-auto" : "md:ml-auto"
                 }`}
               >
@@ -345,17 +369,9 @@ const Experience = () => {
             </div>
           ))}
         </div>
-        
-        {/* Mobile Scroll Indicator Hint */}
-        <div className="md:hidden flex justify-center gap-2 mt-4 opacity-50">
-           {experiences.map((_, i) => (
-             <div key={i} className="w-2 h-2 rounded-full bg-current"></div>
-           ))}
-        </div>
       </div>
     </section>
   );
 };
 
 export default Experience;
-// End of component
