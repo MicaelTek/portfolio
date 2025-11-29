@@ -10,7 +10,7 @@ const Footer = () => {
       <p>
         {t.footer.developedBy}{" "}
         <a
-          href="https://portifolio-umber-ten-5bur1ovjrz.vercel.app/"
+          href="https://portfolio-umber-ten-5bur1ovjrz.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
           className="font-bold text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 transition-colors duration-300"
