@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { FaReact, FaPython, FaJs } from "react-icons/fa";
 import profileImg from "../assets/profile.webp";
 import useIsMobile from "../hooks/useIsMobile";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const N8nIcon = (props) => (
   <svg
@@ -20,20 +21,60 @@ const N8nIcon = (props) => (
   </svg>
 );
 
+const SkillsSection = ({ className }) => {
+  const { t } = useLanguage();
+  return (
+    <div className={`${className} text-center`}>
+      <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 font-mono">
+        {t.about.coreSkills}
+      </h3>
+      <div className="flex gap-3 md:gap-4 justify-center">
+        {[
+          {
+            Icon: FaJs,
+            color: "hover:text-[#F7DF1E] hover:border-[#F7DF1E]",
+          },
+          {
+            Icon: FaReact,
+            color: "hover:text-[#61DAFB] hover:border-[#61DAFB]",
+          },
+          {
+            Icon: FaPython,
+            color: "hover:text-[#3776AB] hover:border-[#3776AB]",
+          },
+          {
+            Icon: N8nIcon,
+            color: "hover:text-[#EA4B71] hover:border-[#EA4B71]",
+          },
+        ].map(({ Icon, color }, index) => (
+          <motion.div
+            key={index}
+            whileHover={{ y: -5 }}
+            className={`w-12 h-12 md:w-16 md:h-16 border-2 border-current rounded-xl flex items-center justify-center text-2xl md:text-3xl transition-colors duration-300 ${color}`}
+          >
+            <Icon />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const About = () => {
   const isMobile = useIsMobile();
+  const { t } = useLanguage();
 
   return (
-    <section className="py-8 md:py-20 flex flex-col md:flex-row gap-6 md:gap-12 items-center justify-center min-h-screen">
-      {/* Profile Image Column */}
+    <section className="py-8 md:py-20 flex flex-col lg:flex-row gap-6 lg:gap-12 items-center justify-center min-h-screen">
+      {/* Coluna da Imagem de Perfil */}
       <motion.div
         initial={{ opacity: 0, y: isMobile ? -50 : 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="relative w-full max-w-[280px] md:max-w-md"
+        className="relative w-full max-w-[280px] md:max-w-md flex flex-col gap-8"
       >
         <div className="border-2 border-current rounded-lg p-1 bg-white dark:bg-black w-full shadow-2xl relative group">
-          {/* Window Header */}
+          {/* Cabeçalho da Janela */}
           <div className="border-b-2 border-current pb-1 mb-2 flex justify-between items-center px-2 bg-gray-50 dark:bg-gray-900/50">
             <div className="flex gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full border border-current bg-red-400"></div>
@@ -41,100 +82,63 @@ const About = () => {
               <div className="w-2.5 h-2.5 rounded-full border border-current bg-green-400"></div>
             </div>
             <div className="text-[10px] font-mono opacity-60 truncate flex items-center gap-1">
-              <span>user@profile:</span>
+              <span>{t.about.userProfile}:</span>
               <span>~/me.jpg</span>
             </div>
           </div>
 
-          {/* Image Container */}
+          {/* Container da Imagem */}
           <div className="aspect-[3/4] bg-gray-200 dark:bg-gray-800 w-full overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700 ease-in-out group-hover:shadow-inner">
             <img
               src={profileImg}
               alt="Profile"
               className="w-full h-full object-cover"
             />
-            {/* Color Overlay */}
+            {/* Sobreposição de Cor */}
             <div className="absolute inset-0 bg-indigo-500/10 opacity-0 hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
 
-            {/* Scanline Effect */}
+            {/* Efeito de Scanline */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.05] bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[length:100%_4px]"></div>
           </div>
 
-          {/* Window Footer */}
+          {/* Rodapé da Janela */}
           <div className="mt-2 pt-2 border-t border-dashed border-current/30 text-[10px] flex justify-between opacity-60 font-mono">
-            <span>IMG_SIZE: 4MB</span>
+            <span>{t.about.imgSize}</span>
             <span>
-              STATUS: <span className="text-green-500 dark:text-green-400">LOADED</span>
+              {t.about.status}{" "}
+              <span className="text-green-500 dark:text-green-400">
+                {t.about.loaded}
+              </span>
             </span>
           </div>
         </div>
+
+        {/* Skills Section - Visible only on Desktop under the photo */}
+        <SkillsSection className="hidden lg:block" />
       </motion.div>
 
-      {/* Content Column */}
+      {/* Coluna de Conteúdo */}
       <motion.div
         initial={{ opacity: 0, x: isMobile ? 0 : 50, y: isMobile ? -50 : 0 }}
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true }}
-        className="max-w-xl text-center md:text-left px-4"
+        className="max-w-xl text-center lg:text-left px-4"
       >
-        <h2 className="text-2xl md:text-6xl font-bold mb-6 flex items-center justify-center md:justify-start gap-3 md:gap-4">
-          SOBRE MIM{" "}
+        <h2 className="text-2xl md:text-6xl font-bold mb-6 flex items-center justify-center lg:justify-start gap-3 md:gap-4">
+          {t.about.aboutMe}{" "}
           <span className="font-mono text-xl md:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">
             &lt;/&gt;
           </span>
         </h2>
 
-        <div className="space-y-4 md:space-y-6 text-base md:text-xl leading-relaxed opacity-90 font-mono">
-          <p>
-            Sou Analista de Sistemas e Especialista em TI, formado em Análise e
-            Desenvolvimento de Sistemas, com experiência em infraestrutura, implatação de sistemas e
-            desenvolvimento web.
-          </p>
-          <p>
-            Atuo como PJ no Laboratório Samuel Pessoa, onde lidero projetos de
-            inovação digital que conectam o sistema laboratorial (LIS) a novas
-            soluções de gestão, análise de dados e captação de clientes.
-          </p>
-          <p>
-            Tenho base sólida em JavaScript e React, e atualmente aprofundo meus
-            conhecimentos em Python, com foco em automação e inteligência
-            artificial aplicada à operação e análise de negócios. Busco
-            oportunidades que unam desenvolvimento, automação e impacto real no
-            crescimento de empresas.
-          </p>
+        <div className="space-y-4 md:space-y-6 text-base md:text-xl leading-relaxed opacity-90 font-mono text-justify">
+          {t.about.description.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
         </div>
 
-        <div className="mt-8 md:mt-12">
-          <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 font-mono">Core Skills</h3>
-          <div className="flex gap-3 md:gap-4 justify-center md:justify-start">
-            {[
-              {
-                Icon: FaJs,
-                color: "hover:text-[#F7DF1E] hover:border-[#F7DF1E]",
-              },
-              {
-                Icon: FaReact,
-                color: "hover:text-[#61DAFB] hover:border-[#61DAFB]",
-              },
-              {
-                Icon: FaPython,
-                color: "hover:text-[#3776AB] hover:border-[#3776AB]",
-              },
-              {
-                Icon: N8nIcon,
-                color: "hover:text-[#EA4B71] hover:border-[#EA4B71]",
-              },
-            ].map(({ Icon, color }, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ y: -5 }}
-                className={`w-12 h-12 md:w-16 md:h-16 border-2 border-current rounded-xl flex items-center justify-center text-2xl md:text-3xl transition-colors duration-300 ${color}`}
-              >
-                <Icon />
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        {/* Skills Section - Visible only on Mobile/Tablet at the bottom */}
+        <SkillsSection className="mt-8 md:mt-12 lg:hidden" />
       </motion.div>
     </section>
   );

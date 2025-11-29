@@ -1,48 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  FaGraduationCap,
-} from "react-icons/fa";
+import { FaGraduationCap } from "react-icons/fa";
 import { MdOutlineAccountBalance } from "react-icons/md";
 import { IoRocketOutline } from "react-icons/io5";
-
-const education = [
-  {
-    title: "Análise e Desenv. de Sistemas",
-    issuer: "UNIASSELVI",
-    period: "Ago 2022 - Ago 2025",
-    icon: FaGraduationCap,
-    type: "CST",
-  },
-];
-
-const certificates = [
-  {
-    title: "Fundamentos de Lógica",
-    issuer: "Fundação Bradesco",
-    date: "Nov 2023",
-    cred: "5B0181AB-21C2-4DA9-8344-C9F3FBD7569D",
-    icon: MdOutlineAccountBalance,
-  },
-  {
-    title: "NLW IA",
-    issuer: "Rocketseat",
-    date: "Set 2023",
-    cred: "1f1e4cf8-8602-4f3c-94fb-5a06ebd5eebc",
-    icon: IoRocketOutline,
-  },
-  {
-    title: "Discover",
-    issuer: "Rocketseat",
-    date: "Ago 2023",
-    cred: "bb789a32-1b7c-4261-a5a1-1df9723613e0",
-    icon: IoRocketOutline,
-  },
-];
+import useIsMobile from "../hooks/useIsMobile";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const ChipCard = ({ title, issuer, icon: Icon, date, period, cred, type }) => (
   <div className="relative p-2 h-full">
-    {/* Pins - Top/Bottom */}
+    {/* Pinos - Topo/Baixo */}
     <div className="absolute top-0 left-4 right-4 h-1 flex justify-between">
       {[...Array(10)].map((_, i) => (
         <div key={i} className="w-1 h-2 -mt-2 bg-current opacity-50"></div>
@@ -54,7 +20,7 @@ const ChipCard = ({ title, issuer, icon: Icon, date, period, cred, type }) => (
       ))}
     </div>
 
-    {/* Pins - Left/Right */}
+    {/* Pinos - Esquerda/Direita */}
     <div className="absolute left-0 top-4 bottom-4 w-1 flex flex-col justify-between">
       {[...Array(6)].map((_, i) => (
         <div key={i} className="w-2 h-1 -ml-2 bg-current opacity-50"></div>
@@ -101,27 +67,67 @@ const ChipCard = ({ title, issuer, icon: Icon, date, period, cred, type }) => (
   </div>
 );
 
-import useIsMobile from "../hooks/useIsMobile";
-
 const Certificates = () => {
   const isMobile = useIsMobile();
-  // Combine all items for a unified grid
+  const { t } = useLanguage();
+
+  const education = [
+    {
+      title: t.certificates.items.ads,
+      issuer: "UNIASSELVI",
+      period: "Ago 2022 - Ago 2025",
+      icon: FaGraduationCap,
+      type: "CST",
+    },
+  ];
+
+  const certificates = [
+    {
+      title: t.certificates.items.logic,
+      issuer: "Fundação Bradesco",
+      date: "Nov 2023",
+      cred: "5B0181AB-21C2-4DA9-8344-C9F3FBD7569D",
+      icon: MdOutlineAccountBalance,
+    },
+    {
+      title: t.certificates.items.nlw,
+      issuer: "Rocketseat",
+      date: "Set 2023",
+      cred: "1f1e4cf8-8602-4f3c-94fb-5a06ebd5eebc",
+      icon: IoRocketOutline,
+    },
+    {
+      title: t.certificates.items.discover,
+      issuer: "Rocketseat",
+      date: "Ago 2023",
+      cred: "bb789a32-1b7c-4261-a5a1-1df9723613e0",
+      icon: IoRocketOutline,
+    },
+  ];
+
+  // Combina todos os itens para uma grade unificada
   const allItems = [
-    ...education.map((item) => ({ ...item, category: "Formação" })),
-    ...certificates.map((item) => ({ ...item, category: "Certificado" })),
+    ...education.map((item) => ({
+      ...item,
+      category: t.certificates.education,
+    })),
+    ...certificates.map((item) => ({
+      ...item,
+      category: t.certificates.certificate,
+    })),
   ];
 
   return (
     <section className="py-12 md:py-20 min-h-screen">
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-6xl font-bold flex items-center justify-center gap-4 mb-4">
-          QUALIFICAÇÕES{" "}
+          {t.certificates.title}{" "}
           <span className="font-mono text-2xl md:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">
             &lt;/&gt;
           </span>
         </h2>
         <p className="text-sm md:text-base opacity-60 max-w-2xl mx-auto font-mono">
-          Formação acadêmica e certificações técnicas
+          {t.certificates.subtitle}
         </p>
       </div>
 

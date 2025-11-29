@@ -7,11 +7,11 @@ const CircuitBackground = () => (
       viewBox="0 0 1920 1080"
       preserveAspectRatio="none"
     >
-      {/* Top Right Group - Stepped Circuit Traces */}
+      {/* Grupo Superior Direito - Traços de Circuito Escalonados */}
       <g transform="translate(1920, 0) scale(-1, 1)">
         {[...Array(18)].map((_, i) => {
           const offset = i * 50;
-          // Randomize step position slightly for organic feel
+          // Aleatoriza ligeiramente a posição do degrau para uma sensação orgânica
           const stepStart = 100 + (i % 4) * 40;
           const stepLength = 60 + (i % 3) * 30;
 
@@ -33,7 +33,7 @@ const CircuitBackground = () => (
             />
           );
         })}
-        {/* Circuit Nodes */}
+        {/* Nós do Circuito */}
         <circle
           cx="150"
           cy="100"
@@ -57,7 +57,7 @@ const CircuitBackground = () => (
         />
       </g>
 
-      {/* Bottom Left Group - Stepped Circuit Traces (Mirrored) */}
+      {/* Grupo Inferior Esquerdo - Traços de Circuito Escalonados (Espelhado) */}
       <g transform="translate(0, 1080) scale(1, -1)">
         {[...Array(18)].map((_, i) => {
           const offset = i * 50;
@@ -82,7 +82,7 @@ const CircuitBackground = () => (
             />
           );
         })}
-        {/* Circuit Nodes */}
+        {/* Nós do Circuito */}
         <circle
           cx="150"
           cy="100"
@@ -106,7 +106,7 @@ const CircuitBackground = () => (
         />
       </g>
 
-      {/* Subtle Grid Overlay */}
+      {/* Sobreposição de Grade Sutil */}
       <defs>
         <pattern
           id="smallGrid"

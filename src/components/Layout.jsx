@@ -7,13 +7,16 @@ import {
   Linkedin,
   Download,
   Instagram,
+  Mail,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import CircuitBackground from "./CircuitBackground";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const Layout = ({ children }) => {
   const [isDark, setIsDark] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { t, language, toggleLanguage } = useLanguage();
 
   useEffect(() => {
     if (isDark) {
@@ -33,7 +36,7 @@ const Layout = ({ children }) => {
     >
       <CircuitBackground />
 
-      {/* Header */}
+      {/* Cabeçalho */}
       <header className="fixed top-0 left-0 right-0 z-50 px-6 py-6 flex justify-between items-start pointer-events-none">
         <div className="pointer-events-auto relative">
           <div className="flex flex-col items-center gap-1">
@@ -54,18 +57,18 @@ const Layout = ({ children }) => {
               </div>
             </motion.button>
 
-            {/* Click Me Label */}
+            {/* Rótulo Clique em Mim */}
             <motion.span
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
               className="text-[10px] font-mono font-bold tracking-widest animate-pulse"
             >
-              CLICK_ME
+              {t.layout.clickMe}
             </motion.span>
           </div>
 
-          {/* Dropdown Menu */}
+          {/* Menu Suspenso */}
           <AnimatePresence>
             {isMenuOpen && (
               <motion.div
@@ -76,9 +79,16 @@ const Layout = ({ children }) => {
               >
                 <div className="p-2 flex flex-col gap-1">
                   <div className="px-2 py-1 text-[10px] font-mono opacity-50 border-b border-current/20 mb-1">
-                    CONNECT_VIA
+                    {t.layout.connectVia}
                   </div>
 
+                  <a
+                    href="mailto:micaelsantosTI@outlook.com"
+                    className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono group"
+                  >
+                    <Mail size={16} />
+                    <span>Email</span>
+                  </a>
                   <a
                     href="https://github.com/MicaelTek"
                     target="_blank"
@@ -108,7 +118,7 @@ const Layout = ({ children }) => {
                   </a>
 
                   <div className="px-2 py-1 text-[10px] font-mono opacity-50 border-b border-current/20 my-1">
-                    ACTIONS
+                    {t.layout.actions}
                   </div>
 
                   <a
@@ -117,10 +127,10 @@ const Layout = ({ children }) => {
                     className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono w-full text-left"
                   >
                     <Download size={16} />
-                    <span>Download CV</span>
+                    <span>{t.layout.downloadCv}</span>
                   </a>
                   <div className="px-2 py-1 text-[10px] font-mono opacity-50 border-b border-current/20 my-1 md:hidden">
-                    SETTINGS
+                    {t.layout.settings}
                   </div>
 
                   <button
@@ -128,7 +138,22 @@ const Layout = ({ children }) => {
                     className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono w-full text-left md:hidden"
                   >
                     {isDark ? <Sun size={16} /> : <Moon size={16} />}
-                    <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
+                    <span>
+                      {isDark ? t.layout.lightMode : t.layout.darkMode}
+                    </span>
+                  </button>
+                  <button
+                    onClick={toggleLanguage}
+                    className="flex items-center gap-3 px-3 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black rounded transition-colors text-sm font-mono w-full text-left md:hidden"
+                  >
+                    <span className="text-xs font-bold border border-current rounded px-1">
+                      {language === "pt" ? "EN" : "PT"}
+                    </span>
+                    <span>
+                      {language === "pt"
+                        ? t.layout.english
+                        : t.layout.portuguese}
+                    </span>
                   </button>
                 </div>
               </motion.div>
@@ -136,33 +161,32 @@ const Layout = ({ children }) => {
           </AnimatePresence>
         </div>
 
-        <motion.button
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          onClick={toggleTheme}
-          className={`pointer-events-auto w-16 h-8 rounded-full p-1 hidden md:flex items-center transition-colors duration-300 ${
-            isDark ? "bg-white" : "bg-black"
-          }`}
-        >
-          <motion.div
-            layout
-            transition={{ type: "spring", stiffness: 700, damping: 30 }}
-            className={`w-6 h-6 rounded-full shadow-md flex items-center justify-center ${
-              isDark ? "bg-black text-white" : "bg-white text-black"
-            }`}
-            style={{ marginLeft: isDark ? "auto" : "0" }}
+        <div className="flex-col gap-4 pointer-events-auto hidden md:flex">
+          <motion.button
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            onClick={toggleTheme}
+            className="w-10 h-10 border-2 border-current rounded-md flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300"
           >
-            {isDark ? <Moon size={14} /> : <Sun size={14} />}
-          </motion.div>
-        </motion.button>
+            {isDark ? <Moon size={20} /> : <Sun size={20} />}
+          </motion.button>
+
+          <motion.button
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.1 }}
+            onClick={toggleLanguage}
+            className="w-10 h-10 border-2 border-current rounded-md flex items-center justify-center font-bold font-mono hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300"
+          >
+            {language === "pt" ? "PT" : "EN"}
+          </motion.button>
+        </div>
       </header>
 
-      {/* Main Content */}
+      {/* Conteúdo Principal */}
       <main className="pt-20 md:pt-24 px-4 md:px-12 max-w-7xl mx-auto relative z-10 pb-20">
         {children}
       </main>
-
-
     </div>
   );
 };
