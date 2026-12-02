@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLanguage } from "../contexts/LanguageContext";
 import SpotlightCard from "./SpotlightCard";
 import { TerminalSectionHeader } from "./TerminalTypeReveal";
@@ -13,48 +13,89 @@ const NeuralCloudCore = ({ label, jobs, portRefs }) => {
   const padMap = [0, 2, 3, 1];
 
   return (
-    <SpotlightCard className="px-6 pt-5 pb-4 inline-flex flex-col items-center gap-3">
-      {/* Nuvem-Cérebro Neural SVG */}
+    <SpotlightCard className="px-7 pt-5 pb-4 inline-flex flex-col items-center gap-3">
+      {/* Nuvem + Cérebro Real (Hemisfério Esquerdo Orgânico + Direito Circuito PCB) */}
       <div className="relative flex items-center justify-center">
         <div className="absolute inset-0 bg-cyan-500/15 dark:bg-cyan-400/15 blur-2xl rounded-full pointer-events-none" />
         <svg
           aria-hidden="true"
-          viewBox="0 0 180 96"
-          className="w-40 h-20 sm:w-44 sm:h-24 relative z-10"
+          viewBox="0 0 220 124"
+          className="w-48 h-28 sm:w-56 sm:h-32 relative z-10"
         >
           <defs>
             <linearGradient id="neuralCloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#22d3ee" />
               <stop offset="100%" stopColor="#10b981" />
             </linearGradient>
+            <linearGradient id="cloudFill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#10b981" stopOpacity="0.03" />
+            </linearGradient>
           </defs>
 
           {/* Silhueta da Nuvem */}
           <path
-            d="M 42 74 L 138 74 C 154 74 165 63 165 49 C 165 37 156 27 144 25 C 140 12 128 4 114 4 C 102 4 92 10 86 19 C 80 14 72 11 63 11 C 47 11 35 23 34 38 C 22 40 14 49 14 60 C 14 68 24 74 42 74 Z"
-            fill="none"
+            d="M 46 106 L 174 106 C 194 106 208 92 208 74 C 208 58 196 45 180 42 C 175 21 157 7 135 7 C 120 7 107 14 99 25 C 91 18 81 14 70 14 C 50 14 34 29 33 49 C 19 52 10 64 10 78 C 10 94 26 106 46 106 Z"
+            fill="url(#cloudFill)"
             stroke="url(#neuralCloudGrad)"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
 
-          {/* Hemisférios / Sinapses Cerebrais internas */}
-          <path
-            d="M 90 22 L 90 64 M 90 34 C 78 30 68 35 64 44 C 60 52 67 60 77 59 M 90 48 C 79 48 73 53 71 60 M 90 34 C 102 30 112 35 116 44 C 120 52 113 60 103 59 M 90 48 C 101 48 107 53 109 60"
-            fill="none"
+          {/* CÉREBRO CENTRAL: Fissura Longitudinal */}
+          <line
+            x1="110"
+            y1="30"
+            x2="110"
+            y2="92"
             stroke="url(#neuralCloudGrad)"
-            strokeWidth="1.5"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+
+          {/* HEMISFÉRIO ESQUERDO (Orgânico com Lobos & Circunvoluções) */}
+          <path
+            d="M 107 31 C 99 29 90 32 86 38 C 77 38 71 45 72 54 C 65 58 65 69 72 74 C 71 82 78 89 87 88 C 91 93 101 94 107 90"
+            fill="none"
+            stroke="#22d3ee"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Sulcos internos do hemisfério esquerdo */}
+          <path
+            d="M 107 43 C 98 42 92 46 90 52 M 72 54 C 79 54 84 58 85 63 M 107 62 C 97 60 89 65 88 73 M 72 74 C 79 74 84 77 86 81 M 107 78 C 99 78 94 81 93 86"
+            fill="none"
+            stroke="#22d3ee"
+            strokeWidth="1.4"
             strokeLinecap="round"
             opacity="0.85"
           />
 
-          {/* Nós sinápticos */}
-          <circle cx="90" cy="22" r="2.5" fill="#22d3ee" />
-          <circle cx="64" cy="44" r="2.2" fill="#22d3ee" />
-          <circle cx="116" cy="44" r="2.2" fill="#10b981" />
-          <circle cx="77" cy="59" r="2.2" fill="#22d3ee" />
-          <circle cx="103" cy="59" r="2.2" fill="#10b981" />
-          <circle cx="90" cy="42" r="3" fill="#10b981" className="animate-pulse" />
+          {/* HEMISFÉRIO DIREITO (Contorno Simétrico + Circuito PCB) */}
+          <path
+            d="M 113 31 C 121 29 130 32 134 38 C 143 38 149 45 148 54 C 155 58 155 69 148 74 C 149 82 142 89 133 88 C 129 93 119 94 113 90"
+            fill="none"
+            stroke="#10b981"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Trilhas PCB no hemisfério direito */}
+          <path
+            d="M 113 40 L 122 40 L 127 35 M 113 51 L 128 51 L 135 44 M 113 61 L 136 61 L 142 55 M 113 71 L 127 71 L 134 78 M 113 82 L 123 82 L 127 86"
+            fill="none"
+            stroke="#10b981"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Vias / Nós PCB no hemisfério direito */}
+          <circle cx="127" cy="35" r="2.2" fill="#22d3ee" />
+          <circle cx="135" cy="44" r="2.2" fill="#10b981" />
+          <circle cx="142" cy="55" r="2.4" fill="#22d3ee" />
+          <circle cx="134" cy="78" r="2.2" fill="#10b981" />
+          <circle cx="127" cy="86" r="2.2" fill="#22d3ee" />
         </svg>
       </div>
 
@@ -64,7 +105,7 @@ const NeuralCloudCore = ({ label, jobs, portRefs }) => {
       </div>
 
       {/* 4 Pads de Saída PCB (Desktop) */}
-      <div className="hidden md:flex items-center gap-5 pt-1">
+      <div className="hidden md:flex items-center gap-6 pt-1">
         {padMap.map((jobIdx) => {
           const isCurrent = Boolean(jobs[jobIdx]?.isCurrent);
           return (
@@ -201,12 +242,6 @@ const Experience = () => {
 
   const jobs = t.experience.jobs;
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 80%", "end 65%"],
-  });
-  const pathProgress = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
-
   const computePaths = useCallback(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -227,7 +262,6 @@ const Experience = () => {
       const endX = (isLeft ? kRect.right : kRect.left) - cRect.left;
       const endY = kRect.top + 38 - cRect.top;
 
-      // Trilha geométrica PCB: vertical -> chanfro 45° -> horizontal reta
       const dir = endX < startX ? -1 : 1;
       const chamfer = Math.min(
         22,
@@ -284,7 +318,7 @@ const Experience = () => {
       {/* Container da Arquitetura */}
       <div ref={containerRef} className="relative">
         {/* Nó Central: Nuvem-Cérebro Neural */}
-        <div className="flex justify-center mb-10 md:mb-16 relative z-20">
+        <div className="flex justify-center mb-10 md:mb-14 relative z-20">
           <NeuralCloudCore
             label={t.experience.coreLabel}
             jobs={jobs}
@@ -292,46 +326,56 @@ const Experience = () => {
           />
         </div>
 
-        {/* SVG Dinâmico Desktop: Trilhas de Circuito PCB 90°/45° */}
+        {/* SVG Dinâmico Desktop: Trilhas de Circuito PCB + Luz fluida de carregamento */}
         <svg
           aria-hidden="true"
           className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"
         >
           {connections.map((conn, idx) => (
             <g key={idx}>
-              {/* Trilha base PCB 100% conectada sempre */}
+              {/* Trilha base PCB 100% conectada */}
               <path
                 d={conn.d}
                 fill="none"
-                stroke={conn.isCurrent ? "rgba(6, 182, 212, 0.4)" : "currentColor"}
+                stroke={conn.isCurrent ? "rgba(6, 182, 212, 0.35)" : "currentColor"}
                 strokeWidth={conn.isCurrent ? "2" : "1.5"}
                 strokeLinejoin="round"
                 className={conn.isCurrent ? "" : "text-zinc-300 dark:text-zinc-800"}
               />
 
-              {/* Camada de energização progressiva guiada pelo scroll */}
+              {/* Energização rápida e fluida ao entrar na viewport */}
               <motion.path
                 d={conn.d}
                 fill="none"
                 stroke={conn.isCurrent ? "#06b6d4" : "#22d3ee"}
                 strokeWidth={conn.isCurrent ? "2" : "1.5"}
                 strokeLinejoin="round"
-                style={{ pathLength: pathProgress }}
-                className={conn.isCurrent ? "opacity-90" : "opacity-45"}
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: conn.isCurrent ? 0.85 : 0.45 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: 0.75,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: idx * 0.1,
+                }}
               />
 
-              {/* Pulso de sinal contínuo somente no cargo atual */}
-              {conn.isCurrent && (
-                <path
-                  d={conn.d}
-                  fill="none"
-                  stroke="#34d399"
-                  strokeWidth="2"
-                  strokeDasharray="8 16"
-                  strokeLinejoin="round"
-                  style={{ animation: "data-flow 1.2s linear infinite" }}
-                />
-              )}
+              {/* Feixe contínuo de energia fluida (estilo carregando) */}
+              <path
+                d={conn.d}
+                fill="none"
+                stroke={conn.isCurrent ? "#34d399" : "#22d3ee"}
+                strokeWidth={conn.isCurrent ? "2.4" : "1.6"}
+                strokeLinecap="round"
+                strokeDasharray="28 152"
+                strokeLinejoin="round"
+                opacity={conn.isCurrent ? "0.95" : "0.5"}
+                style={{
+                  animation: `circuit-stream ${
+                    conn.isCurrent ? "1.6s" : "2.6s"
+                  } linear infinite`,
+                }}
+              />
 
               {/* Via / Pad PCB na borda do card */}
               <circle
@@ -343,7 +387,7 @@ const Experience = () => {
                 strokeWidth="1.2"
                 className={
                   conn.isCurrent
-                    ? "opacity-60"
+                    ? "opacity-70"
                     : "text-zinc-300 dark:text-zinc-700"
                 }
               />
@@ -360,8 +404,8 @@ const Experience = () => {
           ))}
         </svg>
 
-        {/* Cards de Experiência */}
-        <div className="relative pl-6 md:pl-0 border-l md:border-l-0 border-zinc-200 dark:border-white/[0.08] flex flex-col gap-8 md:gap-12">
+        {/* Cards de Experiência mais próximos no desktop (intercalados) */}
+        <div className="relative pl-6 md:pl-0 border-l md:border-l-0 border-zinc-200 dark:border-white/[0.08] flex flex-col gap-8 md:gap-0">
           {jobs.map((job, idx) => {
             const isLeft = idx % 2 === 0;
             return (
@@ -373,7 +417,7 @@ const Experience = () => {
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className={`relative flex ${
                   isLeft ? "md:justify-start" : "md:justify-end"
-                }`}
+                } ${idx > 0 ? "md:-mt-28" : ""}`}
               >
                 {/* Marcador da Timeline Mobile */}
                 <span
