@@ -1,131 +1,64 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 
-const CircuitBackground = () => (
-  <div className="fixed inset-0 w-full h-full pointer-events-none z-0 bg-gray-50 dark:bg-[#0a0a0a] transition-colors duration-300 overflow-hidden">
-    <svg
-      className="absolute inset-0 w-full h-full text-gray-300 dark:text-gray-800 transition-colors duration-300"
-      viewBox="0 0 1920 1080"
-      preserveAspectRatio="none"
+const CircuitBackground = () => {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    let rafId = null;
+    const handlePointerMove = (e) => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        if (containerRef.current) {
+          containerRef.current.style.setProperty("--cursor-x", `${e.clientX}px`);
+          containerRef.current.style.setProperty("--cursor-y", `${e.clientY}px`);
+        }
+        rafId = null;
+      });
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 bg-[#f8f9fb] dark:bg-[#050507] overflow-hidden"
     >
-      {/* Grupo Superior Direito - Traços de Circuito Escalonados */}
-      <g transform="translate(1920, 0) scale(-1, 1)">
-        {[...Array(18)].map((_, i) => {
-          const offset = i * 50;
-          // Aleatoriza ligeiramente a posição do degrau para uma sensação orgânica
-          const stepStart = 100 + (i % 4) * 40;
-          const stepLength = 60 + (i % 3) * 30;
+      {/* Orbe de luz ambiente que acompanha o cursor suavemente */}
+      <div
+        className="absolute inset-0 opacity-60 dark:opacity-100"
+        style={{
+          background:
+            "radial-gradient(520px circle at var(--cursor-x, 50%) var(--cursor-y, 25%), rgba(34, 211, 238, 0.085), transparent 60%)",
+        }}
+      />
 
-          return (
-            <path
-              key={`tr-${i}`}
-              d={`
-                 M ${-100 + offset}, -50 
-                 L ${-100 + offset + stepStart}, ${stepStart - 50} 
-                 L ${-100 + offset + stepStart + stepLength}, ${stepStart - 50} 
-                 L ${-100 + offset + stepStart + stepLength + 400}, ${
-                stepStart - 50 + 400
-              }
-               `}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="opacity-20"
-            />
-          );
-        })}
-        {/* Nós do Circuito */}
-        <circle
-          cx="150"
-          cy="100"
-          r="3"
-          fill="currentColor"
-          className="opacity-40"
-        />
-        <circle
-          cx="300"
-          cy="250"
-          r="3"
-          fill="currentColor"
-          className="opacity-40"
-        />
-        <circle
-          cx="500"
-          cy="150"
-          r="3"
-          fill="currentColor"
-          className="opacity-40"
-        />
-      </g>
+      {/* Brilho radial superior fixo */}
+      <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[920px] h-[520px] rounded-full bg-cyan-500/[0.06] dark:bg-cyan-400/[0.07] blur-3xl" />
 
-      {/* Grupo Inferior Esquerdo - Traços de Circuito Escalonados (Espelhado) */}
-      <g transform="translate(0, 1080) scale(1, -1)">
-        {[...Array(18)].map((_, i) => {
-          const offset = i * 50;
-          const stepStart = 100 + (i % 4) * 40;
-          const stepLength = 60 + (i % 3) * 30;
+      {/* Grade técnica sutil no topo com máscara radial */}
+      <div
+        className="absolute inset-0 opacity-[0.45] dark:opacity-[0.22]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(161,161,170,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(161,161,170,0.16) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage:
+            "radial-gradient(ellipse 80% 55% at 50% 10%, black 35%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 80% 55% at 50% 10%, black 35%, transparent 100%)",
+        }}
+      />
 
-          return (
-            <path
-              key={`bl-${i}`}
-              d={`
-                 M ${-100 + offset}, -50 
-                 L ${-100 + offset + stepStart}, ${stepStart - 50} 
-                 L ${-100 + offset + stepStart + stepLength}, ${stepStart - 50} 
-                 L ${-100 + offset + stepStart + stepLength + 400}, ${
-                stepStart - 50 + 400
-              }
-               `}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="opacity-20"
-            />
-          );
-        })}
-        {/* Nós do Circuito */}
-        <circle
-          cx="150"
-          cy="100"
-          r="3"
-          fill="currentColor"
-          className="opacity-40"
-        />
-        <circle
-          cx="300"
-          cy="250"
-          r="3"
-          fill="currentColor"
-          className="opacity-40"
-        />
-        <circle
-          cx="500"
-          cy="150"
-          r="3"
-          fill="currentColor"
-          className="opacity-40"
-        />
-      </g>
-
-      {/* Sobreposição de Grade Sutil */}
-      <defs>
-        <pattern
-          id="smallGrid"
-          width="40"
-          height="40"
-          patternUnits="userSpaceOnUse"
-        >
-          <path
-            d="M 40 0 L 0 0 0 40"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="0.5"
-            className="opacity-10"
-          />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#smallGrid)" />
-    </svg>
-  </div>
-);
+      {/* Textura grain ultra-sutil */}
+      <div className="absolute inset-0 noise-overlay" />
+    </div>
+  );
+};
 
 export default CircuitBackground;

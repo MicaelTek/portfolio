@@ -7,13 +7,11 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
-      colors: {
-        // Custom colors can be added here if needed, but we'll mostly use CSS variables
-      },
       fontFamily: {
-        mono: ['"Fira Code"', 'monospace'], // Example, we will load a font
-        sans: ['"Inter"', 'sans-serif'],
-      }
+        display: ['"Space Grotesk"', '"Inter"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+      },
     },
   },
   plugins: [],

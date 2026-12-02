@@ -3,50 +3,35 @@
 @tailwind utilities;
 
 :root {
-  /* Variáveis do Modo Claro */
-  --bg-primary: #f0f9ff; /* Light Cyan tint */
-  --bg-secondary: #ffffff;
-  --text-primary: #0f172a; /* Slate 900 */
-  --text-secondary: #334155; /* Slate 700 */
-  --accent: #06b6d4; /* Cyan 500 */
-  --border: #cbd5e1; /* Slate 300 */
-  --card-bg: #ffffff;
-  --circuit-opacity: 0.05;
+  --bg-primary: #f8f9fb;
+  --bg-surface: #ffffff;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --border-color: rgba(9, 9, 11, 0.09);
+  --accent: #06b6d4;
 }
 
 .dark {
-  /* Variáveis do Modo Escuro */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #121212;
-  --text-primary: #ffffff;
+  --bg-primary: #050507;
+  --bg-surface: #0c0c10;
+  --text-primary: #fafafa;
   --text-secondary: #a1a1aa;
-  --accent: #06b6d4;
-  --border: #27272a;
-  --card-bg: #18181b;
-  --circuit-opacity: 0.1;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --accent: #22d3ee;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: "Inter", sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: "Inter", system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-/* Padrão de Placa de Circuito */
-.circuit-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 L20 10 L20 20 L30 20 M50 50 L60 50 L60 40 L70 40' stroke='currentColor' stroke-width='1' fill='none' opacity='0.5'/%3E%3Ccircle cx='10' cy='10' r='2' fill='currentColor'/%3E%3Ccircle cx='30' cy='20' r='2' fill='currentColor'/%3E%3C/svg%3E");
-  /* Nota: Este é um espaço reservado simplificado. Para o design complexo completo, podemos precisar de um SVG ou imagem maior. 
-     Vou usar um padrão de pontos/grade mais sutil por enquanto ou tentar replicar as linhas de circuito com CSS/SVG no componente Hero. */
-  mask-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0) 100%
-  );
-}
-
-/* Barra de Rolagem Personalizada */
+/* Barra de rolagem minimalista */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -56,29 +41,120 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--text-secondary);
+  background: rgba(161, 161, 170, 0.35);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-primary);
+  background: rgba(161, 161, 170, 0.6);
 }
 
-/* Utilitários */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
+/* Spotlight reativo ao cursor (60fps via CSS custom properties) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
 }
 
-.dark .glass-panel {
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--border);
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(34, 211, 238, 0.12),
+    transparent 65%
+  );
+  z-index: 1;
 }
 
-/* Cursor Piscante */
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Marquee contínuo com máscara lateral */
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Botão primário com shimmer sweep sutil */
+.border-beam-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.border-beam-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 211, 238, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shimmer-sweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer-sweep {
+  0%,
+  55% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+/* Textura SVG grain ultra-sutil */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.028;
+}
+
+/* Cursor piscante */
 .animate-blink {
-  animation: blink 1s infinite;
+  animation: blink 1s step-end infinite;
 }
 
 @keyframes blink {
@@ -92,43 +168,38 @@ body {
   }
 }
 
-/* Ciclo de Gradiente Brilhante */
-.text-gradient-cycle {
-  background-image: linear-gradient(
-    to right,
-    #06b6d4,
-    /* Cyan-500 */ #3b82f6,
-    /* Blue-500 */ #22c55e,
-    /* Green-500 */ #06b6d4 /* Cyan-500 (Loop) */
-  );
-  background-size: 300% auto;
-  animation: gradientCycle 4s linear infinite;
-}
-
-@keyframes gradientCycle {
-  0% {
-    background-position: 300% center;
-  }
-  100% {
-    background-position: 0% center;
+/* Fluxo de dados na arquitetura */
+@keyframes data-flow {
+  to {
+    stroke-dashoffset: -36;
   }
 }
 
-/* Animações de Rede */
-@keyframes blink-sequence {
+/* Micro-glitch sutil apenas no hover do card pai */
+.group:hover .glitch-text {
+  animation: micro-glitch 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes micro-glitch {
   0%,
   100% {
-    background-color: transparent;
-    box-shadow: none;
+    transform: translate(0, 0);
+    text-shadow: none;
   }
-  50% {
-    background-color: #22c55e;
-    box-shadow: 0 0 8px #22c55e;
+  20% {
+    transform: translate(-1.5px, 0.5px);
+    text-shadow: 1.5px 0 rgba(34, 211, 238, 0.7), -1.5px 0 rgba(16, 185, 129, 0.7);
   }
-}
-
-@keyframes cable-flow {
-  to {
-    stroke-dashoffset: -20;
+  40% {
+    transform: translate(1.5px, -0.5px);
+    text-shadow: -1.5px 0 rgba(34, 211, 238, 0.7), 1.5px 0 rgba(16, 185, 129, 0.7);
+  }
+  60% {
+    transform: translate(-1px, 0);
+    text-shadow: 1px 0 rgba(34, 211, 238, 0.5);
+  }
+  80% {
+    transform: translate(1px, 0);
+    text-shadow: -1px 0 rgba(16, 185, 129, 0.5);
   }
 }
