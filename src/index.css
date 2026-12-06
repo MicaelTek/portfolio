@@ -212,3 +212,23 @@ body {
     text-shadow: -1px 0 rgba(16, 185, 129, 0.5);
   }
 }
+
+/* Oculta scrollbar horizontal em barras de filtros/slides */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barra de progresso do autoplay dos slides temáticos */
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
