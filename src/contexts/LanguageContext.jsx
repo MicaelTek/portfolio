@@ -73,11 +73,11 @@ export const translations = {
       coreSkills: "Stack Principal",
     },
     projects: {
-      cmd: "$ ls ./projetos --staging",
+      cmd: "$ ls ./projetos --all",
       tag: "02 // HUB DE PROJETOS",
       title: "Projetos & Demos",
       subtitle:
-        "Espaço reservado para aplicações e experimentos de Engenharia Full-Stack e IA Aplicada.",
+        "Aplicações open-source, automações e sistemas de Engenharia Full-Stack e IA Aplicada.",
       comingSoon: "EM BREVE",
       live: "NO AR",
       lockedStatus: "BLOQUEADO",
@@ -85,7 +85,7 @@ export const translations = {
       previewPlaceholder: "homepage_preview.png — aguardando deploy",
       viewDemo: "Ver Demo",
       viewCode: "Código",
-      inProgressNote: "3 demos em preparação para hospedagem",
+      inProgressNote: "1 projeto no ar • 2 demos em preparação",
     },
     experience: {
       cmd: "$ trace ./trajetoria.sys",
@@ -294,11 +294,11 @@ export const translations = {
       coreSkills: "Core Stack",
     },
     projects: {
-      cmd: "$ ls ./projects --staging",
+      cmd: "$ ls ./projects --all",
       tag: "02 // PROJECTS HUB",
       title: "Projects & Demos",
       subtitle:
-        "Dedicated showcase slots for upcoming Full-Stack Engineering and Applied AI applications.",
+        "Open-source applications, automations, and Full-Stack & Applied AI engineering projects.",
       comingSoon: "COMING SOON",
       live: "LIVE",
       lockedStatus: "LOCKED",
@@ -306,7 +306,7 @@ export const translations = {
       previewPlaceholder: "homepage_preview.png — awaiting deploy",
       viewDemo: "Live Demo",
       viewCode: "Source",
-      inProgressNote: "3 demos being prepared for deployment",
+      inProgressNote: "1 live project • 2 demos in preparation",
     },
     experience: {
       cmd: "$ trace ./experience.sys",
