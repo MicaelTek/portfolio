@@ -6,7 +6,9 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  FileText,
   Github,
+  Globe,
   Lock,
   Maximize2,
   Monitor,
@@ -97,9 +99,14 @@ const slideVariants = {
 
 const ProjectLightbox = ({ project, initialTab = "fullUi", onClose }) => {
   const { language, t } = useLanguage();
-  const [activeTab, setActiveTab] = useState(
-    initialTab === "fullUi" && project?.fullUiImage ? "fullUi" : "cover"
-  );
+  const content = project ? project[language] || project.pt : null;
+  const hasCaseStudy = Boolean(content?.caseStudy);
+
+  const [activeTab, setActiveTab] = useState(() => {
+    if (initialTab === "case" && hasCaseStudy) return "case";
+    if (initialTab === "fullUi" && project?.fullUiImage) return "fullUi";
+    return "cover";
+  });
 
   useEffect(() => {
     if (!project) return undefined;
@@ -118,9 +125,12 @@ const ProjectLightbox = ({ project, initialTab = "fullUi", onClose }) => {
     };
   }, [project, onClose]);
 
-  if (!project || typeof document === "undefined") return null;
+  if (!project || !content || typeof document === "undefined") return null;
 
-  const content = project[language] || project.pt;
+  const palette = THEME_PALETTES[project.theme] || THEME_PALETTES.automation;
+  const stageTag = content.stageTag || project.port;
+  const demoLabel = content.demoLabel || t.projects.viewDemo;
+  const liveLabel = content.liveLabel || t.projects.visitApp;
   const currentImg =
     activeTab === "fullUi" && project.fullUiImage
       ? project.fullUiImage
@@ -154,27 +164,29 @@ const ProjectLightbox = ({ project, initialTab = "fullUi", onClose }) => {
               <span className="font-display font-bold text-sm sm:text-base text-zinc-100 truncate">
                 {content.title}
               </span>
-              {project.port && (
-                <span className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-[10px] font-mono text-cyan-300">
-                  {project.port}
+              {stageTag && (
+                <span className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-[10px] font-mono text-emerald-300">
+                  {stageTag}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-2">
-              {project.fullUiImage && (
+            <div className="flex flex-wrap items-center gap-2">
+              {(project.fullUiImage || hasCaseStudy) && (
                 <div className="inline-flex items-center p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("fullUi")}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors ${
-                      activeTab === "fullUi"
-                        ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
-                        : "text-zinc-400 hover:text-zinc-200 border border-transparent"
-                    }`}
-                  >
-                    {t.projects.tabFullUi}
-                  </button>
+                  {project.fullUiImage && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("fullUi")}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors ${
+                        activeTab === "fullUi"
+                          ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+                          : "text-zinc-400 hover:text-zinc-200 border border-transparent"
+                      }`}
+                    >
+                      {t.projects.tabFullUi}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setActiveTab("cover")}
@@ -186,6 +198,19 @@ const ProjectLightbox = ({ project, initialTab = "fullUi", onClose }) => {
                   >
                     {t.projects.tabCover}
                   </button>
+                  {hasCaseStudy && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("case")}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors ${
+                        activeTab === "case"
+                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                          : "text-zinc-400 hover:text-zinc-200 border border-transparent"
+                      }`}
+                    >
+                      {t.projects.tabCase}
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -194,10 +219,10 @@ const ProjectLightbox = ({ project, initialTab = "fullUi", onClose }) => {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500 text-zinc-950 text-xs font-mono font-semibold hover:bg-cyan-400 transition-colors"
+                  className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r text-xs font-mono font-semibold transition-colors ${palette.primaryBtn}`}
                 >
                   <ExternalLink size={12} />
-                  <span>{t.projects.viewDemo}</span>
+                  <span>{demoLabel}</span>
                 </a>
               )}
 
@@ -212,14 +237,102 @@ const ProjectLightbox = ({ project, initialTab = "fullUi", onClose }) => {
             </div>
           </div>
 
-          {/* Imagem em alta resolução */}
-          <div className="p-3 sm:p-5 bg-[#06080d] flex items-center justify-center">
-            <img
-              src={currentImg}
-              alt={content.title}
-              className="w-full max-h-[75vh] object-contain rounded-xl ring-1 ring-white/[0.08]"
-            />
-          </div>
+          {/* Conteúdo: Imagem em alta resolução ou Ficha Técnica completa */}
+          {activeTab === "case" && hasCaseStudy ? (
+            <div className="p-5 sm:p-7 bg-[#06080d] max-h-[75vh] overflow-y-auto space-y-6">
+              <div>
+                <span className={`text-[11px] font-mono uppercase tracking-wider font-semibold ${palette.eyebrow}`}>
+                  {content.category}
+                </span>
+                <p className="mt-2.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed">
+                  {content.caseStudy.summary}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 sm:p-5">
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-3">
+                    {t.projects.caseFeaturesTitle}
+                  </h4>
+                  <ul className="space-y-2">
+                    {content.caseStudy.features.map((feat, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-xs sm:text-[13px] text-zinc-300 leading-snug"
+                      >
+                        <span className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${palette.checkBg}`}>
+                          <Check size={10} strokeWidth={2.5} />
+                        </span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 sm:p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold mb-3">
+                      {t.projects.caseDiffTitle}
+                    </h4>
+                    <ul className="space-y-2.5">
+                      {content.caseStudy.differentiators.map((diff, idx) => (
+                        <li
+                          key={idx}
+                          className="text-xs sm:text-[13px] text-zinc-300 leading-relaxed pl-3 border-l border-emerald-500/35"
+                        >
+                          {diff}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-3 border-t border-white/[0.06] flex flex-wrap gap-1.5">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 rounded-md border border-white/[0.09] bg-white/[0.03] text-[11px] font-mono text-zinc-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`border-beam-btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r text-xs sm:text-sm font-mono font-semibold ${palette.primaryBtn}`}
+                  >
+                    <ExternalLink size={14} />
+                    <span>{demoLabel}</span>
+                  </a>
+                )}
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 bg-white/[0.04] text-zinc-100 text-xs sm:text-sm font-mono font-medium hover:border-emerald-400/60 hover:text-emerald-300 transition-colors"
+                  >
+                    <Globe size={14} />
+                    <span>{liveLabel}</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="p-3 sm:p-5 bg-[#06080d] flex items-center justify-center">
+              <img
+                src={currentImg}
+                alt={content.title}
+                className="w-full max-h-[75vh] object-contain rounded-xl ring-1 ring-white/[0.08]"
+              />
+            </div>
+          )}
         </motion.div>
       </motion.div>
     </AnimatePresence>,
@@ -285,6 +398,11 @@ const Projects = () => {
   const palette =
     THEME_PALETTES[activeProject.theme] || THEME_PALETTES.automation;
   const isLive = activeProject.status === "live";
+  const stageTag = activeContent.stageTag || activeProject.port;
+  const statusBadge = activeContent.statusBadge || t.projects.live;
+  const subtitleLine = activeContent.subtitleLine || activeProject.platforms;
+  const demoLabel = activeContent.demoLabel || t.projects.viewDemo;
+  const liveLabel = activeContent.liveLabel || t.projects.visitApp;
   const canAutoPlay = filteredProjects.length > 1;
   const isPlaying = canAutoPlay && !isAutoPaused && !isHovered && !lightboxState;
 
@@ -497,16 +615,16 @@ const Projects = () => {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              {activeProject.port && (
+              {stageTag && (
                 <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md border border-zinc-200 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] text-[10px] font-mono text-zinc-600 dark:text-zinc-300">
-                  {activeProject.port}
+                  {stageTag}
                 </span>
               )}
 
               {isLive ? (
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  {t.projects.live}
+                  {statusBadge}
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-zinc-200/70 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-zinc-300/70 dark:border-white/[0.08]">
@@ -554,7 +672,7 @@ const Projects = () => {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[520px]"
+                className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[560px]"
               >
                 {/* Coluna Esquerda (7/12): Palco 16:9 */}
                 <div className="lg:col-span-7 p-3.5 sm:p-5 bg-zinc-100/80 dark:bg-[#07090f]/95 border-b lg:border-b-0 lg:border-r border-zinc-200/80 dark:border-white/[0.06] flex flex-col justify-center">
@@ -580,23 +698,40 @@ const Projects = () => {
                       </button>
 
                       {/* Rodapé discreto da mídia (sem sobrepor o conteúdo da capa) */}
-                      <div className="mt-2.5 px-0.5 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                      <div className="mt-2.5 px-0.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
                         <span className="truncate">
-                          {activeProject.slot} • {activeProject.port}
+                          {activeProject.slot} • {stageTag}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setLightboxState({
-                              project: activeProject,
-                              tab: "fullUi",
-                            })
-                          }
-                          className={`inline-flex items-center gap-1.5 font-medium ${palette.eyebrow} hover:underline underline-offset-4 shrink-0`}
-                        >
-                          <Maximize2 size={12} />
-                          <span>{t.projects.expandPreview}</span>
-                        </button>
+                        <div className="flex items-center gap-3 shrink-0">
+                          {activeContent.caseStudy && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setLightboxState({
+                                  project: activeProject,
+                                  tab: "case",
+                                })
+                              }
+                              className="inline-flex items-center gap-1.5 font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:underline underline-offset-4 shrink-0"
+                            >
+                              <FileText size={12} />
+                              <span>{t.projects.tabCase}</span>
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLightboxState({
+                                project: activeProject,
+                                tab: "fullUi",
+                              })
+                            }
+                            className={`inline-flex items-center gap-1.5 font-medium ${palette.eyebrow} hover:underline underline-offset-4 shrink-0`}
+                          >
+                            <Maximize2 size={12} />
+                            <span>{t.projects.expandPreview}</span>
+                          </button>
+                        </div>
                       </div>
                     </>
                   ) : (
@@ -674,9 +809,9 @@ const Projects = () => {
                       >
                         {activeContent.category}
                       </span>
-                      {activeProject.port && (
+                      {stageTag && (
                         <span className="sm:hidden px-2 py-0.5 rounded-md border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-white/[0.04] text-[10px] font-mono text-zinc-600 dark:text-zinc-300">
-                          {activeProject.port}
+                          {stageTag}
                         </span>
                       )}
                     </div>
@@ -685,13 +820,13 @@ const Projects = () => {
                       {activeContent.title}
                     </h3>
 
-                    {activeProject.platforms && (
+                    {subtitleLine && (
                       <div className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
                         <Monitor
                           size={12}
                           className={`${palette.iconText} shrink-0`}
                         />
-                        <span>{activeProject.platforms}</span>
+                        <span>{subtitleLine}</span>
                       </div>
                     )}
 
@@ -731,7 +866,7 @@ const Projects = () => {
                   </div>
 
                   {/* Barra de ações (mesma altura em live e coming_soon) */}
-                  <div className="mt-6 pt-4 border-t border-zinc-200/80 dark:border-white/[0.06] flex flex-wrap items-center gap-2.5">
+                  <div className="mt-6 pt-4 border-t border-zinc-200/80 dark:border-white/[0.06] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                     {isLive ? (
                       <>
                         {activeProject.demoUrl && (
@@ -739,10 +874,22 @@ const Projects = () => {
                             href={activeProject.demoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`border-beam-btn flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r text-xs sm:text-sm font-mono font-semibold hover:-translate-y-0.5 transition-all ${palette.primaryBtn}`}
+                            className={`border-beam-btn flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r text-xs font-mono font-semibold hover:-translate-y-0.5 transition-all text-center ${palette.primaryBtn}`}
                           >
-                            <ExternalLink size={14} />
-                            <span>{t.projects.viewDemo}</span>
+                            <ExternalLink size={14} className="shrink-0" />
+                            <span>{demoLabel}</span>
+                          </a>
+                        )}
+
+                        {activeProject.liveUrl && (
+                          <a
+                            href={activeProject.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-white/[0.12] bg-zinc-50/90 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-200 text-xs font-mono font-medium hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-center shrink-0"
+                          >
+                            <Globe size={14} className="shrink-0" />
+                            <span>{liveLabel}</span>
                           </a>
                         )}
 
@@ -751,9 +898,9 @@ const Projects = () => {
                             href={activeProject.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-white/[0.12] bg-zinc-50/90 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-200 text-xs sm:text-sm font-mono font-medium hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+                            className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-white/[0.12] bg-zinc-50/90 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-200 text-xs font-mono font-medium hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors text-center shrink-0"
                           >
-                            <Github size={14} />
+                            <Github size={14} className="shrink-0" />
                             <span>{t.projects.viewCode}</span>
                           </a>
                         )}
